@@ -78,11 +78,11 @@ class _CalidadAireVistaState extends State<CalidadAireVista> {
   Color _colorRiesgo(String riesgo) {
     switch (riesgo) {
       case "Bajo":
-        return Colors.green;
+        return Colors.greenAccent.shade400;
       case "Moderado":
-        return Colors.orange;
+        return Colors.lightBlueAccent.shade400;
       case "Alto":
-        return Colors.red;
+        return Colors.redAccent.shade200;
       default:
         return Colors.grey;
     }
@@ -91,12 +91,19 @@ class _CalidadAireVistaState extends State<CalidadAireVista> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF1B1F24), // Gris azulado oscuro
       appBar: AppBar(
-        title: const Text("Calculadora de Calidad del Aire"),
-        backgroundColor: Colors.teal,
+        title: const Text(
+          "Calculadora de Calidad del Aire",
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+        ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF2A4D69), // Azul principal
+        elevation: 6,
+        shadowColor: Colors.black45,
       ),
       body: _ciudades.isEmpty
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator(color: Colors.greenAccent))
           : SingleChildScrollView(
               padding: const EdgeInsets.all(16.0),
               child: Form(
@@ -110,18 +117,27 @@ class _CalidadAireVistaState extends State<CalidadAireVista> {
                           .map(
                             (ciudad) => DropdownMenuItem(
                               value: ciudad,
-                              child: Text(ciudad['nombre']),
+                              child: Text(
+                                ciudad['nombre'],
+                                style: const TextStyle(color: Colors.white),
+                              ),
                             ),
                           )
                           .toList(),
+                      dropdownColor: const Color(0xFF2E353B),
                       onChanged: (valor) {
                         setState(() {
                           _ciudadSeleccionada = valor;
                         });
                       },
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Ciudad',
-                        border: OutlineInputBorder(),
+                        labelStyle: const TextStyle(color: Colors.white70),
+                        filled: true,
+                        fillColor: const Color(0xFF2E353B),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                       validator: (valor) =>
                           valor == null ? 'Selecciona una ciudad' : null,
@@ -130,11 +146,17 @@ class _CalidadAireVistaState extends State<CalidadAireVista> {
                     TextFormField(
                       readOnly: true,
                       controller: TextEditingController(text: _fecha),
+                      style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
                         labelText: 'Fecha',
-                        border: const OutlineInputBorder(),
+                        labelStyle: const TextStyle(color: Colors.white70),
+                        filled: true,
+                        fillColor: const Color(0xFF2E353B),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                         suffixIcon: IconButton(
-                          icon: const Icon(Icons.calendar_today),
+                          icon: const Icon(Icons.calendar_today, color: Colors.greenAccent),
                           onPressed: () async {
                             final DateTime? nuevaFecha = await showDatePicker(
                               context: context,
@@ -154,9 +176,15 @@ class _CalidadAireVistaState extends State<CalidadAireVista> {
                     const SizedBox(height: 16),
                     TextFormField(
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
+                      style: const TextStyle(color: Colors.white),
+                      decoration: InputDecoration(
                         labelText: 'Horas de exposición',
-                        border: OutlineInputBorder(),
+                        labelStyle: const TextStyle(color: Colors.white70),
+                        filled: true,
+                        fillColor: const Color(0xFF2E353B),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                       validator: (valor) {
                         if (valor == null || valor.isEmpty) {
@@ -169,26 +197,30 @@ class _CalidadAireVistaState extends State<CalidadAireVista> {
                     const SizedBox(height: 20),
                     ElevatedButton.icon(
                       onPressed: _calcular,
-                      icon: const Icon(Icons.cloud),
+                      icon: const Icon(Icons.cloud, color: Colors.white),
                       label: const Text(
                         'Calcular Riesgo',
-                        style: TextStyle(fontSize: 16),
+                        style: TextStyle(fontSize: 16, color: Colors.white),
                       ),
                       style: ElevatedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        backgroundColor: Colors.teal,
+                        backgroundColor: const Color(0xFF1E6F5C), // Verde oscuro
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        elevation: 4,
+                        elevation: 6,
+                        shadowColor: Colors.black45,
                       ),
                     ),
                     const SizedBox(height: 24),
                     if (_resultado != null)
                       Card(
-                        color: Colors.teal.shade50,
-                        elevation: 3,
+                        color: const Color(0xFF2E353B),
+                        elevation: 4,
                         margin: const EdgeInsets.only(top: 10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: Column(
@@ -199,21 +231,29 @@ class _CalidadAireVistaState extends State<CalidadAireVista> {
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 18,
+                                  color: Colors.greenAccent,
                                 ),
                               ),
-                              const Divider(),
-                              Text("PM10: ${_resultado!.pm10} µg/m³"),
-                              Text("PM2.5: ${_resultado!.pm2_5} µg/m³"),
-                              Text("O₃: ${_resultado!.o3} µg/m³"),
-                              Text("NO₂: ${_resultado!.no2} µg/m³"),
-                              Text("SO₂: ${_resultado!.so2} µg/m³"),
-                              Text("CO: ${_resultado!.co} µg/m³"),
+                              const Divider(color: Colors.white54),
+                              Text("PM10: ${_resultado!.pm10} µg/m³",
+                                  style: const TextStyle(color: Colors.white70)),
+                              Text("PM2.5: ${_resultado!.pm2_5} µg/m³",
+                                  style: const TextStyle(color: Colors.white70)),
+                              Text("O₃: ${_resultado!.o3} µg/m³",
+                                  style: const TextStyle(color: Colors.white70)),
+                              Text("NO₂: ${_resultado!.no2} µg/m³",
+                                  style: const TextStyle(color: Colors.white70)),
+                              Text("SO₂: ${_resultado!.so2} µg/m³",
+                                  style: const TextStyle(color: Colors.white70)),
+                              Text("CO: ${_resultado!.co} µg/m³",
+                                  style: const TextStyle(color: Colors.white70)),
                               const SizedBox(height: 10),
                               if (_indiceExposicion != null)
                                 Text(
                                   "Índice de exposición: ${_indiceExposicion!.toStringAsFixed(1)}",
                                   style: const TextStyle(
                                     fontWeight: FontWeight.bold,
+                                    color: Colors.white,
                                   ),
                                 ),
                               if (_nivelRiesgo != null)
